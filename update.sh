@@ -67,6 +67,10 @@ arch=$(get_arch)
 
 if [ "${SKIP}" != true ]; then
   yarnVersion="$(curl -sSL --compressed https://yarnpkg.com/latest-version)"
+  if [ -z "${yarnVersion}" ] || [ "${yarnVersion}" = "0.0.0" ]; then
+    echo "Error: Failed to fetch valid yarn version"
+    exit 1
+  fi
 fi
 
 function in_versions_to_update() {
